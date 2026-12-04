@@ -1,11 +1,14 @@
+
 name: Generate Daily Market Map
 
 on:
   workflow_dispatch:
+    inputs:
+      deploy_only:
+        description: "Deploy existing maps without generating new data"
+        type: boolean
+        default: true
 
-  # GitHub cron은 UTC 기준.
-  # 08:30 UTC = 한국시간 17:30 KST.
-  # KOSPI 장 마감 후 Yahoo 데이터가 들어올 시간을 고려해서 17:30 KST로 설정.
   schedule:
     - cron: "30 8 * * 1-5"
 
@@ -19,49 +22,46 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  generate-and-deploy:
-    name: Generate KOSPI map and deploy Pages
+  generate:
+    name: Generate and upload KOSPI map
     runs-on: ubuntu-latest
 
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
-      - name: Checkout repository
+      - name: Checkout latest main
         uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Setup Node.js
+        if: ${{ github.event_name == 'schedule' || !inputs.deploy_only }}
         uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
 
       - name: Install dependencies
+        if: ${{ github.event_name == 'schedule' || !inputs.deploy_only }}
         run: npm ci
 
       - name: Generate market map
+        if: ${{ github.event_name == 'schedule' || !inputs.deploy_only }}
         run: node scripts/fetch-market-data.mjs
 
       - name: Sync public data to docs
+        if: ${{ github.event_name == 'schedule' || !inputs.deploy_only }}
         run: |
           mkdir -p docs/data
           rm -rf docs/data/maps
           cp -R public/data/maps docs/data/maps
           cp public/data/market-terrain.json docs/data/market-terrain.json
 
-      - name: Show generated latest map
+      - name: Show latest map
         run: |
-          node - <<'NODE'
-          const fs = require('fs');
-
-          for (const p of ['public/data/maps/index.json', 'docs/data/maps/index.json']) {
-            const json = JSON.parse(fs.readFileSync(p, 'utf8'));
-            console.log(`${p} => ${json.latestMapId}`);
-          }
-          NODE
+          cat docs/data/maps/index.json
 
       - name: Commit generated data
+        if: ${{ github.event_name == 'schedule' || !inputs.deploy_only }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -83,6 +83,20 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+          retention-days: 7
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: generate
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Wait for artifact availability
+        run: sleep 15
 
       - name: Deploy to GitHub Pages
         id: deployment
