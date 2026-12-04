@@ -1,8 +1,31 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T10:25:22.350Z",
-  "latestMapId": "2026-12-03_KS11_1m_v5kospi",
+  "updatedAt": "2026-12-04T17:11:15.054Z",
+  "latestMapId": "2026-12-04_KS11_1m_v5kospi",
   "maps": [
+    {
+      "mapId": "2026-12-04_KS11_1m_v5kospi",
+      "date": "2026-12-04",
+      "marketDate": "2026-12-04",
+      "symbol": "^KS11",
+      "label": "KOSPI Composite",
+      "interval": "1m",
+      "mode": "intraday",
+      "timeZone": "Asia/Seoul",
+      "barsUsed": 220,
+      "difficulty": {
+        "score": 10,
+        "avgStep": 425.55,
+        "maxUphillStep": 1408.91,
+        "maxDropStep": 1391.06,
+        "totalUphill": 45936.37,
+        "totalDrop": 47258.65,
+        "priceRangePct": 8.0477,
+        "heightRangePx": 3940.59
+      },
+      "generatedAt": "2026-12-04T17:11:15.049Z",
+      "path": "/data/maps/2026-12-04_KS11_1m_v5kospi.json"
+    },
     {
       "mapId": "2026-12-03_KS11_1m_v5kospi",
       "date": "2026-12-03",
