@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T01:44:04.937Z",
+  "updatedAt": "2026-12-12T01:42:00.205Z",
   "latestMapId": "2026-12-11_KS11_1m_v5kospi",
   "maps": [
     {
@@ -12,18 +12,18 @@
       "interval": "1m",
       "mode": "intraday",
       "timeZone": "Asia/Seoul",
-      "barsUsed": 84,
+      "barsUsed": 220,
       "difficulty": {
         "score": 10,
-        "avgStep": 342.54,
-        "maxUphillStep": 866.48,
-        "maxDropStep": 1178.87,
-        "totalUphill": 14081.16,
-        "totalDrop": 14350.05,
-        "priceRangePct": 1.3849,
-        "heightRangePx": 2132.44
+        "avgStep": 268.3,
+        "maxUphillStep": 983.24,
+        "maxDropStep": 888.25,
+        "totalUphill": 28773.26,
+        "totalDrop": 29984.24,
+        "priceRangePct": 2.4087,
+        "heightRangePx": 2249.84
       },
-      "generatedAt": "2026-12-11T01:44:04.933Z",
+      "generatedAt": "2026-12-12T01:42:00.202Z",
       "path": "/data/maps/2026-12-11_KS11_1m_v5kospi.json"
     },
     {
