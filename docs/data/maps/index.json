@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T16:59:03.509Z",
+  "updatedAt": "2026-12-31T16:34:27.719Z",
   "latestMapId": "2026-12-30_KS11_1m_v5kospi",
   "maps": [
     {
@@ -23,7 +23,7 @@
         "priceRangePct": 0.8354,
         "heightRangePx": 1978.95
       },
-      "generatedAt": "2026-12-30T16:59:03.504Z",
+      "generatedAt": "2026-12-31T16:34:27.710Z",
       "path": "/data/maps/2026-12-30_KS11_1m_v5kospi.json"
     },
     {
